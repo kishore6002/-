@@ -1,0 +1,101 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+    position:relative;
+}
+
+.container{
+    text-align:center;
+    background: rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    color:white;
+    animation: fadeIn 2s ease;
+    z-index:2;
+}
+
+.title{
+    font-size:3rem;
+    margin-bottom:20px;
+    animation: glow 2s infinite alternate;
+}
+
+.message{
+    font-size:1.5rem;
+    line-height:2.2rem;
+    margin-bottom:30px;
+}
+
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f81;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6ee;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:0 0 25px #fff;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hearts::before,
+.hearts::after{
+    content:"❤️ ❤️ ❤️ ❤️ ❤️";
+    position:absolute;
+    width:100%;
+    font-size:2rem;
+    animation: float 10s linear infinite;
+    opacity:0.5;
+}
+
+.hearts::after{
+    top:50%;
+    animation-duration:15s;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
